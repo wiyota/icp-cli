@@ -76,7 +76,7 @@ pub(crate) async fn install_canister(
         canister_name, install_mode
     );
 
-    let mut builder = mgmt.install_code(canister_id, wasm).with_mode(install_mode);
+    let mut builder = mgmt.install(canister_id, wasm).with_mode(install_mode);
 
     if let Some(args) = init_args {
         builder = builder.with_raw_arg(args.into());
